@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Lector de EPUB y PDF con tu nombre</title>
+  <meta name="claude:search" content="Lector de libros en el navegador para archivos EPUB y PDF. Reemplaza cada «t/n» (en mayúsculas o minúsculas) por el nombre que elijas, como en historias con protagonista personalizable. Guarda una lista de nombres, permite cambiar de nombre al instante, resaltar los reemplazos, ajustar el tamaño de letra y usar modo claro u oscuro.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,400;0,600;1,400&display=swap">
+  <link rel="stylesheet" href="Static/css/styles.css">
+</head>
+<body class="hl">
+  <header class="bar">
+    <div class="r1">
+      <h1 class="brand">Lector con tu nombre</h1>
+      <div class="tools">
+        <button class="btn" id="open" title="Abrir un archivo EPUB o PDF">Abrir</button>
+        <button class="btn pri" id="dl" title="Descargar el libro con el nombre elegido" hidden>Descargar</button>
+        <button class="btn" id="fm" title="Letra más pequeña" aria-label="Letra más pequeña">A−</button>
+        <button class="btn" id="fp" title="Letra más grande" aria-label="Letra más grande">A+</button>
+        <button class="btn on" id="hlb" title="Resaltar los nombres reemplazados">Resaltar</button>
+        <button class="btn" id="theme" title="Cambiar entre modo claro y oscuro">Tema</button>
+      </div>
+    </div>
+    <div class="names">
+      <span class="lbl">Nombre:</span>
+      <div id="chips"></div>
+      <div class="add">
+        <input type="text" id="nameIn" placeholder="Nuevo nombre" maxlength="40" aria-label="Nuevo nombre">
+        <button class="btn pri" id="addBtn">Añadir</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <p id="msg" role="status" hidden></p>
+
+    <section id="welcome" class="hero">
+      <h2>Lee tus libros con tu nombre.</h2>
+      <p>Abre un archivo EPUB o PDF y cada t/n, ya sea T/N, t/N o T/n, se cambia al instante por el nombre que elijas arriba. Todo ocurre en tu navegador: el archivo no se sube a ningún sitio.</p>
+      <div class="demo">“Y así <span class="tn" data-o="t/n">t/n</span> parte su historia.”</div>
+      <div class="drop" id="drop">
+        <p>Arrastra aquí tu archivo .epub o .pdf</p>
+        <button class="btn pri" id="pick">Elegir archivo</button>
+      </div>
+      <p class="small">En un PDF se muestra el texto extraído, sin el diseño original. Los PDF escaneados no tienen texto seleccionable y no se pueden leer.</p>
+    </section>
+
+    <section id="reader" hidden>
+      <h2 class="btitle" id="btitle"></h2>
+      <div class="nav">
+        <button class="btn" id="prev">Anterior</button>
+        <select id="sel" aria-label="Ir a una sección"></select>
+        <button class="btn" id="next">Siguiente</button>
+      </div>
+      <p id="stat"></p>
+      <article id="page"></article>
+      <div class="nav end">
+        <button class="btn" id="prev2">Anterior</button>
+        <button class="btn" id="next2">Siguiente</button>
+      </div>
+    </section>
+  </main>
+
+  <input type="file" id="file" accept=".epub,.pdf,application/epub+zip,application/pdf" hidden>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+  <script src="Static/js/app.js"></script>
+</body>
+</html>
